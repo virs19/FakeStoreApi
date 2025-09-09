@@ -1,0 +1,918 @@
+{
+	"info": {
+		"_postman_id": "036e2fea-7560-48c6-82f1-78d83f9f2cca",
+		"name": "Cart",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23164421"
+	},
+	"item": [
+		{
+			"name": "Get Single Cart Item",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response = pm.response.json();\r",
+							"const expected_schema = {\r",
+							"    \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\",\r",
+							"    \"__v\"\r",
+							"  ]\r",
+							"\r",
+							"}\r",
+							"pm.test(\"Response is an object and not empty\", function(){\r",
+							"    pm.expect(json_response).to.be.a('object').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Expected products validation\", function(){\r",
+							"    //pm.expect(json_response.id).to.be.eql(parseInt(pm.collectionVariables.get(\"cart_id\")));\r",
+							"    pm.expect(json_response.id).to.be.eql(parseInt(pm.iterationData.get(\"id\")));\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Expected JSON schema validation\", function(){\r",
+							"    pm.response.to.have.jsonSchema(expected_schema);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}carts/{{id}}",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Cart items",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_schema= {\r",
+							"    \"type\": \"array\",\r",
+							"  \"items\": {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"      \"id\": {\r",
+							"        \"type\": \"number\"\r",
+							"      },\r",
+							"      \"userId\": {\r",
+							"        \"type\": \"number\"\r",
+							"      },\r",
+							"      \"date\": {\r",
+							"        \"type\": \"string\"\r",
+							"      },\r",
+							"      \"products\": {\r",
+							"        \"type\": \"array\",\r",
+							"        \"items\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"productId\": {\r",
+							"              \"type\": \"number\"\r",
+							"            },\r",
+							"            \"quantity\": {\r",
+							"              \"type\": \"number\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\r",
+							"            \"productId\",\r",
+							"            \"quantity\"\r",
+							"          ]\r",
+							"        }\r",
+							"      },\r",
+							"      \"__v\": {\r",
+							"        \"type\": \"number\"\r",
+							"      }\r",
+							"    },\r",
+							"    \"required\": [\r",
+							"      \"id\",\r",
+							"      \"userId\",\r",
+							"      \"date\",\r",
+							"      \"products\",\r",
+							"      \"__v\"\r",
+							"    ]\r",
+							"  }\r",
+							"}\r",
+							"\r",
+							"const singleItem_schema= {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\",\r",
+							"    \"__v\"\r",
+							"  ]\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Response is an array\",function(){\r",
+							"    pm.expect(json_response).to.be.a('array').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response matches expected schema\", function() {\r",
+							"    json_response.forEach(function(item){\r",
+							"        pm.expect(item).to.have.jsonSchema(singleItem_schema);\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}carts",
+					"host": [
+						"{{base_url}}carts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get limited Cart Items",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expectedCart_schema={\r",
+							"    \"type\": \"array\",\r",
+							"  \"items\": {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"      \"id\": {\r",
+							"        \"type\": \"number\"\r",
+							"      },\r",
+							"      \"userId\": {\r",
+							"        \"type\": \"number\"\r",
+							"      },\r",
+							"      \"date\": {\r",
+							"        \"type\": \"string\"\r",
+							"      },\r",
+							"      \"products\": {\r",
+							"        \"type\": \"array\",\r",
+							"        \"items\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"productId\": {\r",
+							"              \"type\": \"number\"\r",
+							"            },\r",
+							"            \"quantity\": {\r",
+							"              \"type\": \"number\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\r",
+							"            \"productId\",\r",
+							"            \"quantity\"\r",
+							"          ]\r",
+							"        }\r",
+							"      },\r",
+							"      \"__v\": {\r",
+							"        \"type\": \"number\"\r",
+							"      }\r",
+							"    },\r",
+							"    \"required\": [\r",
+							"      \"id\",\r",
+							"      \"userId\",\r",
+							"      \"date\",\r",
+							"      \"products\",\r",
+							"      \"__v\"\r",
+							"    ]\r",
+							"  }\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Response is an array\",()=>{\r",
+							"    pm.expect(json_response).to.be.an('array').and.not.to.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response matches expected schema\", () => {\r",
+							"    pm.expect(json_response).to.have.jsonSchema(expectedCart_schema);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Verify returned cart items matches the limit\",()=>{\r",
+							"    pm.expect(json_response.length).to.equal(parseInt(pm.collectionVariables.get(\"limit\")));\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}carts?limit={{limit}}",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "{{limit}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Sorted Cart Items",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_sortedSchema= {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\",\r",
+							"    \"__v\"\r",
+							"  ]\r",
+							"}\r",
+							"pm.test(\"Response is an array and not empty\",()=>{\r",
+							"    pm.expect(json_response).to.be.an('array').and.not.to.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Verify Response is sorted\",()=>{\r",
+							"    sorting_order = pm.collectionVariables.get(\"sort\");\r",
+							"    \r",
+							"    \r",
+							"    if (sorting_order === \"asc\") {\r",
+							"        pm.expect(json_response[0].id).to.be.eql(1)\r",
+							"    }\r",
+							"    else {\r",
+							"        pm.expect(json_response[0].id).to.be.eql(7)\r",
+							"    };\r",
+							"});\r",
+							"pm.test(\"Verify Jsonschema\",()=>{\r",
+							"    json_response.forEach(function(item){\r",
+							"        pm.expect(item).to.be.jsonSchema(expected_sortedSchema);\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}carts?sort={{sort}}",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"query": [
+						{
+							"key": "sort",
+							"value": "{{sort}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Cart Items in Date Range",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_schema={\r",
+							"    \"type\": \"array\",\r",
+							"  \"items\": {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"      \"id\": {\r",
+							"        \"type\": \"number\"\r",
+							"      },\r",
+							"      \"userId\": {\r",
+							"        \"type\": \"number\"\r",
+							"      },\r",
+							"      \"date\": {\r",
+							"        \"type\": \"string\"\r",
+							"      },\r",
+							"      \"products\": {\r",
+							"        \"type\": \"array\",\r",
+							"        \"items\": {\r",
+							"          \"type\": \"object\",\r",
+							"          \"properties\": {\r",
+							"            \"productId\": {\r",
+							"              \"type\": \"number\"\r",
+							"            },\r",
+							"            \"quantity\": {\r",
+							"              \"type\": \"number\"\r",
+							"            }\r",
+							"          },\r",
+							"          \"required\": [\r",
+							"            \"productId\",\r",
+							"            \"quantity\"\r",
+							"          ]\r",
+							"        }\r",
+							"      },\r",
+							"      \"__v\": {\r",
+							"        \"type\": \"number\"\r",
+							"      }\r",
+							"    },\r",
+							"    \"required\": [\r",
+							"      \"id\",\r",
+							"      \"userId\",\r",
+							"      \"date\",\r",
+							"      \"products\",\r",
+							"      \"__v\"\r",
+							"    ]\r",
+							"  }\r",
+							"}\r",
+							"\r",
+							"pm.test(\"Response is an array\", function () {\r",
+							"    pm.expect(json_response).to.be.an('array').and.not.to.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response matches expected schema\", function () {\r",
+							"    pm.expect(json_response).to.have.jsonSchema(expected_schema);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"All items fall within the specified date range\",function(){\r",
+							"    const startDate = new Date('2020-01-01');\r",
+							"    const endDate = new Date('2020-01-30');\r",
+							"    const cartItems=json_response.cartItems ||[];\r",
+							"    cartItems.forEach((item,index) => {\r",
+							"        const cartDate = new Date(item.date);\r",
+							"        pm.expect(itemDate => startDate && itemDate <= endDate,\r",
+							"        `Item${index} has date ${item.date} outside range`).to.be.true;\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}carts?startdate=2020-01-01&enddate=2020-01-30",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"query": [
+						{
+							"key": "startdate",
+							"value": "2020-01-01"
+						},
+						{
+							"key": "enddate",
+							"value": "2020-01-30"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Cart",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_schema= {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\"\r",
+							"  ]\r",
+							"};\r",
+							"pm.test(\"Response is an object and not empty\",function(){\r",
+							"    pm.expect(pm.response.json()).to.be.an('object').and.not.to.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Jsonschema\",()=>{\r",
+							"    pm.expect(json_response).to.have.jsonSchema(expected_schema);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Check if the response contains the required fields\", function () {\r",
+							"    pm.expect(json_response.userId).to.be.eql(parseFloat(pm.iterationData.get(\"userId\")));\r",
+							"    pm.expect(json_response.date).to.be.eql(pm.iterationData.get(\"date\"));\r",
+							"    pm.expect(json_response.products[0].quantity).to.be.eql(pm.iterationData.get(\"quantity\"));\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\":{{userId}},\r\n    \"date\":\"{{date}}\",\r\n    \"products\": [\r\n        {\r\n            \"productId\":{{productId}},\r\n            \"quantity\":{{quantity}}\r\n        }\r\n    ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}carts",
+					"host": [
+						"{{base_url}}carts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Cart",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_schema= {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\"\r",
+							"  ]\r",
+							"};\r",
+							"\r",
+							"pm.test(\"Response is an object and not empty\",()=>{\r",
+							"    pm.expect(json_response).to.be.an('object').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Jsonschema\",()=>{\r",
+							"    pm.expect(json_response).to.have.jsonSchema(expected_schema);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Check if the response contains the required fields\", function () {\r",
+							"    \r",
+							"    pm.expect(json_response.products[0].quantity).to.be.eql(4);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\":{{userId}},\r\n    \"date\":\"{{date}}\",\r\n    \"products\": [\r\n        {\r\n            \"productId\":{{productId}},\r\n            \"quantity\":{{quantity}}\r\n        }\r\n    ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}carts/{{id}}",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Partially Update Cart",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_schema= {\r",
+							"     \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\"\r",
+							"  ]\r",
+							"};\r",
+							"\r",
+							"pm.test(\"Response is an object and not empty\",()=>{\r",
+							"    pm.expect(json_response).to.be.an('object').and.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Validate Jsonschema\",()=>{\r",
+							"    pm.expect(json_response).to.have.jsonSchema(expected_schema);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Check if the response contains the required fields\", function () {\r",
+							"    \r",
+							"    pm.expect(json_response.products[0].quantity).to.be.eql(4);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\":{{userId}},\r\n    \"date\":\"{{date}}\",\r\n    \"products\": [\r\n        {\r\n            \"productId\":{{productId}},\r\n            \"quantity\":{{quantity}}\r\n        }\r\n    ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}carts/{{id}}",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete cart",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json_response=pm.response.json();\r",
+							"const expected_schema= {\r",
+							"    \"type\": \"object\",\r",
+							"    \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"userId\": {\r",
+							"      \"type\": \"number\"\r",
+							"    },\r",
+							"    \"date\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"products\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": {\r",
+							"        \"type\": \"object\",\r",
+							"        \"properties\": {\r",
+							"          \"productId\": {\r",
+							"            \"type\": \"number\"\r",
+							"          },\r",
+							"          \"quantity\": {\r",
+							"            \"type\": \"number\"\r",
+							"          }\r",
+							"        },\r",
+							"        \"required\": [\r",
+							"          \"productId\",\r",
+							"          \"quantity\"\r",
+							"        ]\r",
+							"      }\r",
+							"    },\r",
+							"    \"__v\": {\r",
+							"      \"type\": \"number\"\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"userId\",\r",
+							"    \"date\",\r",
+							"    \"products\"\r",
+							"  ]\r",
+							"};\r",
+							"pm.test(\"response validation\", function(){\r",
+							"    pm.expect(json_response).to.have.property(\"id\");\r",
+							"    pm.expect(json_response.id).to.be.a('number')\r",
+							"});\r",
+							"\r",
+							"pm.test(\"response is an object and not empty validation\", function(){\r",
+							"    pm.expect(json_response).to.be.a('object').and.is.not.empty;\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Expected products validation\", function(){\r",
+							"    pm.expect(json_response.id).to.be.eql(parseInt(pm.iterationData.get(\"id\")));\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Expected JSON schema validation\", function(){\r",
+							"    pm.response.to.have.jsonSchema(expected_schema);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}carts/{{id}}",
+					"host": [
+						"{{base_url}}carts"
+					],
+					"path": [
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": ""
+		},
+		{
+			"key": "userId",
+			"value": ""
+		},
+		{
+			"key": "date",
+			"value": ""
+		},
+		{
+			"key": "quantity",
+			"value": ""
+		},
+		{
+			"key": "limit",
+			"value": "3"
+		},
+		{
+			"key": "sort",
+			"value": "asc"
+		},
+		{
+			"key": "productId",
+			"value": ""
+		}
+	]
+}
